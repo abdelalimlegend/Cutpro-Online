@@ -1,0 +1,880 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+    <meta charset='UTF-8'/>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'/>
+    <b:include data='blog' name='all-head-content'/>
+    <title><data:blog.pageTitle/></title>
+    <meta name='description' content='Download premium apps for free - CapCut Pro, Lightroom Pro, KineMaster Pro, VN Editor Pro, Magic Eraser Pro, and Alight Motion Pro'/>
+    
+    <b:skin><![CDATA[
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .app-card {
+            background: linear-gradient(145deg, #1e1e2f, #2a2a3e);
+            border: 1px solid #3a3a4e;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .app-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+            border: 3px solid #3a3a4e;
+        }
+        
+        .app-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        
+        .app-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stars {
+            color: #ffd700;
+            font-size: 1rem;
+        }
+        
+        .downloads {
+            font-weight: 500;
+            color: #667eea;
+        }
+        
+        .app-description {
+            font-size: 0.95rem;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .app-detail {
+            display: none;
+            background: linear-gradient(145deg, #1e1e2f, #2a2a3e);
+            border: 1px solid #3a3a4e;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        
+        .app-detail.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .detail-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            margin-right: 25px;
+            object-fit: cover;
+            border: 3px solid #3a3a4e;
+        }
+        
+        .detail-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        
+        .detail-stats {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            margin-top: 5px;
+        }
+        
+        .detail-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #d0d0d0;
+        }
+        
+        .features-list {
+            margin: 25px 0;
+        }
+        
+        .features-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: #b0b0b0;
+        }
+        
+        .feature-icon {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .download-section {
+            text-align: center;
+            padding: 30px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .main-download-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .main-download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .disclaimer {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ffc107;
+        }
+        
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .apps-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .app-card {
+                padding: 20px;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .detail-title {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .detail-stats {
+                justify-content: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    ]]></b:skin>
+</head>
+<body>
+    <div class='container'>
+        <div class='header'>
+            <h1>Premium Apps Collection</h1>
+            <p>Download professional-grade apps for free</p>
+        </div>
+        
+        <div id='homepage'>
+            <div class='apps-grid'>
+                <div class='app-card' onclick='showAppDetail("capcut")'>
+                    <img src='https://i.postimg.cc/4NBMZ7Ln/image.png' alt='CapCut Pro' class='app-image'/>
+                    <div class='app-name'>CapCut Pro</div>
+                    <div class='app-stats'>
+                        <div class='rating'>
+                            <span class='stars'>★★★★★</span>
+                            <span>4.8</span>
+                        </div>
+                        <div class='downloads'>2.5M+ downloads</div>
+                    </div>
+                    <div class='app-description'>Professional video editing with advanced effects, transitions, and AI-powered tools for content creators.</div>
+                    <button class='download-btn'>Download</button>
+                </div>
+                
+                <div class='app-card' onclick='showAppDetail("lightroom")'>
+                    <img src='https://i.postimg.cc/pLBV8gKg/images-2.png' alt='Lightroom Pro' class='app-image'/>
+                    <div class='app-name'>Lightroom Pro</div>
+                    <div class='app-stats'>
+                        <div class='rating'>
+                            <span class='stars'>★★★★★</span>
+                            <span>4.9</span>
+                        </div>
+                        <div class='downloads'>1.8M+ downloads</div>
+                    </div>
+                    <div class='app-description'>Transform photos with professional color grading, presets, and advanced editing tools for photographers.</div>
+                    <button class='download-btn'>Download</button>
+                </div>
+                
+                <div class='app-card' onclick='showAppDetail("kinemaster")'>
+                    <img src='https://i.postimg.cc/2SNt7hvw/unnamed.png' alt='KineMaster Pro' class='app-image'/>
+                    <div class='app-name'>KineMaster Pro</div>
+                    <div class='app-stats'>
+                        <div class='rating'>
+                            <span class='stars'>★★★★☆</span>
+                            <span>4.7</span>
+                        </div>
+                        <div class='downloads'>3.2M+ downloads</div>
+                    </div>
+                    <div class='app-description'>Multi-layer video editing with precise cutting tools and professional effects for mobile creators.</div>
+                    <button class='download-btn'>Download</button>
+                </div>
+                
+                <div class='app-card' onclick='showAppDetail("vn")'>
+                    <img src='https://i.postimg.cc/28hSjqyj/images-3.png' alt='VN Editor Pro' class='app-image'/>
+                    <div class='app-name'>VN Editor Pro</div>
+                    <div class='app-stats'>
+                        <div class='rating'>
+                            <span class='stars'>★★★★★</span>
+                            <span>4.6</span>
+                        </div>
+                        <div class='downloads'>1.5M+ downloads</div>
+                    </div>
+                    <div class='app-description'>Intuitive video editor combining ease of use with powerful features for smooth editing experience.</div>
+                    <button class='download-btn'>Download</button>
+                </div>
+                
+                <div class='app-card' onclick='showAppDetail("magic")'>
+                    <img src='https://i.postimg.cc/BZ8vy7GK/magic-eraser-android.jpg' alt='Magic Eraser Pro' class='app-image'/>
+                    <div class='app-name'>Magic Eraser Pro</div>
+                    <div class='app-stats'>
+                        <div class='rating'>
+                            <span class='stars'>★★★★☆</span>
+                            <span>4.5</span>
+                        </div>
+                        <div class='downloads'>950K+ downloads</div>
+                    </div>
+                    <div class='app-description'>AI-powered object removal tool that seamlessly erases unwanted elements from photos.</div>
+                    <button class='download-btn'>Download</button>
+                </div>
+                
+                <div class='app-card' onclick='showAppDetail("alight")'>
+                    <img src='https://i.postimg.cc/MZhG80Wr/images-4.png' alt='Alight Motion Pro' class='app-image'/>
+                    <div class='app-name'>Alight Motion Pro</div>
+                    <div class='app-stats'>
+                        <div class='rating'>
+                            <span class='stars'>★★★★★</span>
+                            <span>4.8</span>
+                        </div>
+                        <div class='downloads'>1.2M+ downloads</div>
+                    </div>
+                    <div class='app-description'>Professional motion graphics and visual effects editor with layer-based editing and keyframe animation.</div>
+                    <button class='download-btn'>Download</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- App detail sections with enhanced content and statistics -->
+        <div id='capcut-detail' class='app-detail'>
+            <button class='back-btn' onclick='showHomepage()'>← Back to Apps</button>
+            <div class='detail-header'>
+                <img src='https://i.postimg.cc/4NBMZ7Ln/image.png' alt='CapCut Pro' class='detail-image'/>
+                <div class='detail-title'>CapCut Pro</div>
+            </div>
+            <div class='detail-stats'>
+                <div class='stat-item'>
+                    <div class='stat-value'>4.8</div>
+                    <div class='stat-label'>Rating</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>2.5M+</div>
+                    <div class='stat-label'>Downloads</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>156MB</div>
+                    <div class='stat-label'>Size</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>Free</div>
+                    <div class='stat-label'>Price</div>
+                </div>
+            </div>
+            <div class='detail-description'>
+                CapCut Pro is the ultimate video editing solution for content creators, offering professional-grade tools in an intuitive interface. Create stunning videos with advanced editing capabilities, AI-powered features, and seamless social media integration.
+            </div>
+            <div class='features-list'>
+                <div class='features-title'>Key Features:</div>
+                <div class='features-grid'>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Multi-layer timeline editing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>AI-powered auto-captions</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Advanced color grading</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Premium effects library</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>4K video export</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>No watermark</span>
+                    </div>
+                </div>
+            </div>
+            <div class='download-section'>
+                <a href='https://installchecker.com/cl/i/7dg1d5' class='main-download-btn' target='_blank'>Download Now</a>
+                <div class='disclaimer'>
+                    <strong>Note:</strong> To unlock the download, please complete a quick offer. This helps us provide premium apps for free. The link is safe and secure.
+                </div>
+            </div>
+        </div>
+        
+        <div id='lightroom-detail' class='app-detail'>
+            <button class='back-btn' onclick='showHomepage()'>← Back to Apps</button>
+            <div class='detail-header'>
+                <img src='https://i.postimg.cc/pLBV8gKg/images-2.png' alt='Lightroom Pro' class='detail-image'/>
+                <div class='detail-title'>Lightroom Pro</div>
+            </div>
+            <div class='detail-stats'>
+                <div class='stat-item'>
+                    <div class='stat-value'>4.9</div>
+                    <div class='stat-label'>Rating</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>1.8M+</div>
+                    <div class='stat-label'>Downloads</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>89MB</div>
+                    <div class='stat-label'>Size</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>Free</div>
+                    <div class='stat-label'>Price</div>
+                </div>
+            </div>
+            <div class='detail-description'>
+                Adobe Lightroom Pro unlocks the full potential of your photography with professional editing tools, advanced presets, and cloud synchronization. Perfect for photographers who demand the highest quality results.
+            </div>
+            <div class='features-list'>
+                <div class='features-title'>Key Features:</div>
+                <div class='features-grid'>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>RAW photo editing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Premium presets collection</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Advanced color correction</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Cloud storage sync</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Batch processing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Professional export options</span>
+                    </div>
+                </div>
+            </div>
+            <div class='download-section'>
+                <a href='https://installchecker.com/cl/i/lk2gld' class='main-download-btn' target='_blank'>Download Now</a>
+                <div class='disclaimer'>
+                    <strong>Note:</strong> To unlock the download, please complete a quick offer. This helps us provide premium apps for free. The link is safe and secure.
+                </div>
+            </div>
+        </div>
+        
+        <div id='kinemaster-detail' class='app-detail'>
+            <button class='back-btn' onclick='showHomepage()'>← Back to Apps</button>
+            <div class='detail-header'>
+                <img src='https://i.postimg.cc/2SNt7hvw/unnamed.png' alt='KineMaster Pro' class='detail-image'/>
+                <div class='detail-title'>KineMaster Pro</div>
+            </div>
+            <div class='detail-stats'>
+                <div class='stat-item'>
+                    <div class='stat-value'>4.7</div>
+                    <div class='stat-label'>Rating</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>3.2M+</div>
+                    <div class='stat-label'>Downloads</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>124MB</div>
+                    <div class='stat-label'>Size</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>Free</div>
+                    <div class='stat-label'>Price</div>
+                </div>
+            </div>
+            <div class='detail-description'>
+                KineMaster Pro brings desktop-level video editing to your mobile device. With multi-layer support, precise editing tools, and professional effects, create cinema-quality videos anywhere, anytime.
+            </div>
+            <div class='features-list'>
+                <div class='features-title'>Key Features:</div>
+                <div class='features-grid'>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Multi-layer video editing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Precise cutting tools</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Chroma key compositing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Speed control</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Audio mixing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>No watermark</span>
+                    </div>
+                </div>
+            </div>
+            <div class='download-section'>
+                <a href='https://installchecker.com/cl/i/j6kg5o' class='main-download-btn' target='_blank'>Download Now</a>
+                <div class='disclaimer'>
+                    <strong>Note:</strong> To unlock the download, please complete a quick offer. This helps us provide premium apps for free. The link is safe and secure.
+                </div>
+            </div>
+        </div>
+        
+        <div id='vn-detail' class='app-detail'>
+            <button class='back-btn' onclick='showHomepage()'>← Back to Apps</button>
+            <div class='detail-header'>
+                <img src='https://i.postimg.cc/28hSjqyj/images-3.png' alt='VN Editor Pro' class='detail-image'/>
+                <div class='detail-title'>VN Editor Pro</div>
+            </div>
+            <div class='detail-stats'>
+                <div class='stat-item'>
+                    <div class='stat-value'>4.6</div>
+                    <div class='stat-label'>Rating</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>1.5M+</div>
+                    <div class='stat-label'>Downloads</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>98MB</div>
+                    <div class='stat-label'>Size</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>Free</div>
+                    <div class='stat-label'>Price</div>
+                </div>
+            </div>
+            <div class='detail-description'>
+                VN Editor Pro combines simplicity with power, offering an intuitive interface packed with professional features. Perfect for beginners and pros alike who want efficient video editing without complexity.
+            </div>
+            <div class='features-list'>
+                <div class='features-title'>Key Features:</div>
+                <div class='features-grid'>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Intuitive timeline editing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Smooth performance</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Rich transition effects</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Music library</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Text animations</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>HD export quality</span>
+                    </div>
+                </div>
+            </div>
+            <div class='download-section'>
+                <a href='https://installchecker.com/cl/i/x6edj1' class='main-download-btn' target='_blank'>Download Now</a>
+                <div class='disclaimer'>
+                    <strong>Note:</strong> To unlock the download, please complete a quick offer. This helps us provide premium apps for free. The link is safe and secure.
+                </div>
+            </div>
+        </div>
+        
+        <div id='magic-detail' class='app-detail'>
+            <button class='back-btn' onclick='showHomepage()'>← Back to Apps</button>
+            <div class='detail-header'>
+                <img src='https://i.postimg.cc/BZ8vy7GK/magic-eraser-android.jpg' alt='Magic Eraser Pro' class='detail-image'/>
+                <div class='detail-title'>Magic Eraser Pro</div>
+            </div>
+            <div class='detail-stats'>
+                <div class='stat-item'>
+                    <div class='stat-value'>4.5</div>
+                    <div class='stat-label'>Rating</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>950K+</div>
+                    <div class='stat-label'>Downloads</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>45MB</div>
+                    <div class='stat-label'>Size</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>Free</div>
+                    <div class='stat-label'>Price</div>
+                </div>
+            </div>
+            <div class='detail-description'>
+                Magic Eraser Pro uses cutting-edge AI technology to remove unwanted objects from photos with incredible precision. Transform your images by seamlessly erasing distractions while maintaining natural-looking results.
+            </div>
+            <div class='features-list'>
+                <div class='features-title'>Key Features:</div>
+                <div class='features-grid'>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>AI-powered object removal</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Smart background filling</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Precision selection tools</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Batch processing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>High-resolution support</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>One-tap removal</span>
+                    </div>
+                </div>
+            </div>
+            <div class='download-section'>
+                <a href='https://installchecker.com/cl/i/99oxdr' class='main-download-btn' target='_blank'>Download Now</a>
+                <div class='disclaimer'>
+                    <strong>Note:</strong> To unlock the download, please complete a quick offer. This helps us provide premium apps for free. The link is safe and secure.
+                </div>
+            </div>
+        </div>
+        
+        <div id='alight-detail' class='app-detail'>
+            <button class='back-btn' onclick='showHomepage()'>← Back to Apps</button>
+            <div class='detail-header'>
+                <img src='https://i.postimg.cc/MZhG80Wr/images-4.png' alt='Alight Motion Pro' class='detail-image'/>
+                <div class='detail-title'>Alight Motion Pro</div>
+            </div>
+            <div class='detail-stats'>
+                <div class='stat-item'>
+                    <div class='stat-value'>4.8</div>
+                    <div class='stat-label'>Rating</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>1.2M+</div>
+                    <div class='stat-label'>Downloads</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>187MB</div>
+                    <div class='stat-label'>Size</div>
+                </div>
+                <div class='stat-item'>
+                    <div class='stat-value'>Free</div>
+                    <div class='stat-label'>Price</div>
+                </div>
+            </div>
+            <div class='detail-description'>
+                Alight Motion Pro is the premier mobile app for motion graphics and visual effects. Create stunning animations, professional visual effects, and motion graphics with layer-based editing and advanced keyframe animation tools.
+            </div>
+            <div class='features-list'>
+                <div class='features-title'>Key Features:</div>
+                <div class='features-grid'>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Layer-based editing</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Keyframe animation</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Visual effects library</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Motion graphics tools</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>Vector graphics support</span>
+                    </div>
+                    <div class='feature-item'>
+                        <span class='feature-icon'>✓</span>
+                        <span>No watermark</span>
+                    </div>
+                </div>
+            </div>
+            <div class='download-section'>
+                <a href='https://installchecker.com/cl/i/lk2g56' class='main-download-btn' target='_blank'>Download Now</a>
+                <div class='disclaimer'>
+                    <strong>Note:</strong> To unlock the download, please complete a quick offer. This helps us provide premium apps for free. The link is safe and secure.
+                </div>
+            </div>
+        </div>
+        
+        <div class='footer'>
+            <p>© 2024 Premium Apps Collection. All rights reserved.</p>
+        </div>
+    </div>
+    
+    <script>
+        function showAppDetail(appId) {
+            document.getElementById('homepage').style.display = 'none';
+            var details = document.querySelectorAll('.app-detail');
+            details.forEach(function(detail) {
+                detail.classList.remove('active');
+            });
+            var targetDetail = document.getElementById(appId + '-detail');
+            if (targetDetail) {
+                targetDetail.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+        
+        function showHomepage() {
+            var details = document.querySelectorAll('.app-detail');
+            details.forEach(function(detail) {
+                detail.classList.remove('active');
+            });
+            document.getElementById('homepage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var cards = document.querySelectorAll('.app-card');
+            cards.forEach(function(card, index) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(function() {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
